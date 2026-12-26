@@ -1,0 +1,11 @@
+# Dependencies & Local Artifacts
+.env
+.env.*
+!.env.example
+__pycache__/
+*.pyc
+*.db
+*.sqlite
+*.sqlite3
+.DS_Store
+Thumbs.db
