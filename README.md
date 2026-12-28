@@ -1,11 +1,31 @@
-# BookMyShow — Normalized MySQL 8.0 Database Design
+<div align="center">
 
-![MySQL 8.0](https://img.shields.io/badge/MySQL-8.0%2B-4479A1?logo=mysql&logoColor=white)
-![Normalization](https://img.shields.io/badge/Normalization-BCNF-117A4B)
-![Docker Compose](https://img.shields.io/badge/Docker%20Compose-Ready-2496ED?logo=docker&logoColor=white)
-![Verification](https://img.shields.io/badge/SQLite%20Mirror-Verified-1858D6)
+# BookMyShow — Relational Database Design
 
-A production-oriented relational database architecture for a movie ticketing platform (**BookMyShow**) built to serve **7-day rolling theatre schedules** with strict referential integrity, seat-level inventory tracking, and index-backed chronological show listings.
+**A BCNF-normalized MySQL 8.0 blueprint for movie ticketing, 7-day rolling schedules, and zero-drift seat inventory.**
+
+[![CI](https://github.com/iHarshalDawande/bookmyshow-sql-design/actions/workflows/ci.yml/badge.svg)](https://github.com/iHarshalDawande/bookmyshow-sql-design/actions/workflows/ci.yml)
+![License: MIT](https://img.shields.io/badge/License-MIT-0f766e?style=flat-square)
+![Last Commit](https://img.shields.io/github/last-commit/iHarshalDawande/bookmyshow-sql-design?style=flat-square&color=1d4ed8)
+![MySQL 8.0](https://img.shields.io/badge/MySQL-8.0%2B-4479A1?style=flat-square&logo=mysql&logoColor=white)
+![Normalization](https://img.shields.io/badge/Normalization-BCNF-0f766e?style=flat-square)
+
+[ER Diagram](#entity-relationship-diagram) · [Normalization](#bcnf-normalization-progression) · [Quick Start](#quick-start) · [Files](#repository-file-index)
+
+</div>
+
+<br/>
+
+<details>
+<summary><strong>Design rationale, trade-offs & what's next</strong></summary>
+
+<br/>
+
+- **Why this shape:** Ticketing databases live at the intersection of heavy read traffic (show schedules) and strict integrity (never selling the same seat twice or attaching a show to the wrong theatre).
+- **Key trade-off:** `movie_show` carries `theatre_id` intentionally for hot-path lookups, guarded by a **composite foreign key `(screen_id, theatre_id)`** so read performance never compromises correctness. Payment gateway tables were kept out of scope to keep the scheduling and seat-inventory model focused.
+- **What's next:** A TTL expiry job for abandoned `LOCKED` seats and monthly range partitioning on `movie_show`.
+
+</details>
 
 ---
 
@@ -275,3 +295,13 @@ mysql -u root -p < queries.sql
 | [docker-compose.yml](./docker-compose.yml) | Reproducible MySQL 8.0 container with automatic schema and seed initialization |
 | [scripts/verify_queries.py](./scripts/verify_queries.py) | Zero-dependency Python standard-library `sqlite3` mirror for instant local verification |
 | [README.md](./README.md) | Architecture overview, Mermaid diagrams, verified metrics, and quick-start guide |
+
+---
+
+<div align="center">
+  <a href="https://github.com/iHarshalDawande">
+    <img src="./assets/hrshl-mark.png" alt="hrshl." width="110" />
+  </a>
+  <br/>
+  <sub>Built by <a href="https://github.com/iHarshalDawande">Harshal Dawande</a> · <a href="https://github.com/iHarshalDawande/portfolio-showcase-site">Portfolio</a> · MIT License</sub>
+</div>
