@@ -1,9 +1,15 @@
 # BookMyShow — Normalized MySQL 8.0 Database Design
 
+[![CI](https://github.com/iHarshalDawande/bookmyshow-sql-design/actions/workflows/ci.yml/badge.svg)](https://github.com/iHarshalDawande/bookmyshow-sql-design/actions/workflows/ci.yml)
+![License: MIT](https://img.shields.io/badge/License-MIT-117A4B)
+![Last Commit](https://img.shields.io/github/last-commit/iHarshalDawande/bookmyshow-sql-design?color=1858D6)
 ![MySQL 8.0](https://img.shields.io/badge/MySQL-8.0%2B-4479A1?logo=mysql&logoColor=white)
 ![Normalization](https://img.shields.io/badge/Normalization-BCNF-117A4B)
 ![Docker Compose](https://img.shields.io/badge/Docker%20Compose-Ready-2496ED?logo=docker&logoColor=white)
-![Verification](https://img.shields.io/badge/SQLite%20Mirror-Verified-1858D6)
+
+> **In Plain English:** The database blueprint behind a movie-ticket app like BookMyShow — tracking theatres, screens, seats, shows, and bookings without double-booking or mismatched screens.
+
+> **Why I Built This & Trade-offs (Hiring Managers):** Movie ticketing is a classic read-heavy/integrity-critical schema problem. I intentionally kept `theatre_id` on `movie_show` for faster lookups, **guarded by a composite foreign key `(screen_id, theatre_id)`** so performance never sacrifices correctness. I skipped payment gateway tables to keep the core scheduling & seat-lock model crystal clear. **Next:** row-level seat-lock TTL expiry job and partitioning `movie_show` by month.
 
 A production-oriented relational database architecture for a movie ticketing platform (**BookMyShow**) built to serve **7-day rolling theatre schedules** with strict referential integrity, seat-level inventory tracking, and index-backed chronological show listings.
 
